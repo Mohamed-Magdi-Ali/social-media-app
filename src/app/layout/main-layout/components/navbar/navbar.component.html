@@ -1,0 +1,74 @@
+<nav class="navbar">
+  <!-- Left Side: Logo & App Name -->
+  <div class="logo-section">
+    <div class="logo-box">ROUTE</div>
+    <span class="app-name">Route Posts</span>
+  </div>
+
+  <!-- Center: Main Navigation -->
+  <div class="main-nav">
+    <a class="nav-item" routerLink="/notifications" routerLinkActive="rounded-lg shadow-sm bg-white text-main-color">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z" />
+      </svg>
+      Notifications
+    </a>
+    <a class="nav-item" routerLink="/feed" routerLinkActive="rounded-lg shadow-sm bg-white text-main-color">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3L2 12h3v8z" />
+      </svg>
+      Feed
+    </a>
+    <a class="nav-item" routerLink="/profile" routerLinkActive="rounded-lg shadow-sm bg-white text-main-color">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4s-4 1.79-4 4s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+      </svg>
+      Profile
+    </a>
+  </div>
+
+  <!-- Right Side: User Profile & Dropdown -->
+  <div class="user-section" (click)="toggleDropdown($event)">
+    <div class="avatar-container">
+      <img src="https://i.pravatar.cc/100?img=12" alt="Ahmed Reda" class="avatar" />
+      <span class="status-indicator online"></span>
+    </div>
+
+    <div class="user-details" routerLink="/profile">
+      <span class="user-name">Mohamed Magdi</span>
+      <span class="user-role">Admin</span>
+    </div>
+
+    <!-- Arrow Icon -->
+    <svg class="icon arrow-icon" [class.rotate]="isOpen" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6z" />
+    </svg>
+
+    <!-- User Dropdown Menu -->
+    <div class="dropdown-menu" [class.show]="isOpen">
+      <div class="dropdown-user-info" routerLink="/profile">
+        <span class="dropdown-user-name">Mohamed Magdi</span>
+        <span class="dropdown-user-email">Mohamedmagdi@gmail.com</span>
+      </div>
+
+      <a class="dropdown-item" routerLink="/changePassword">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path fill="currentColor"
+            d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v2h2v-2h2v-2H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2z" />
+        </svg>
+        Change Password
+      </a>
+
+      <a class="dropdown-item sign-out" (click)="logOut($event)">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path fill="currentColor"
+            d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </div>
+
+</nav>
